@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-warm: #F8F7F2;
+    --surface: #FFFFFF;
+    --surface-muted: #F1EFE7;
+    --primary: #244C3A;
+    --primary-hover: #1B3B2D;
+    --secondary: #A9BEA8;
+    --accent: #E9BD68;
+    --text-main: #242824;
+    --text-muted: #858A82;
+    --border-soft: #E5E3D8;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--bg-warm);
+    color: var(--text-main);
+  }
+
+  .font-serif-display {
+    font-family: 'Instrument Serif', Georgia, serif;
+  }
+}
+
+/* Native <dialog> top-layer scroll containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(36, 40, 36, 0.42);
+  backdrop-filter: blur(3px);
+}
+
+@keyframes gentle-pop {
+  0% {
+    transform: scale(0.88);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes tuki-hop {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  30% {
+    transform: translateY(-6px) rotate(-2deg);
+  }
+  60% {
+    transform: translateY(-2px) rotate(2deg);
+  }
+}
+
+@keyframes shimmer-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(233, 189, 104, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(233, 189, 104, 0);
+  }
+}
+
+.animate-gentle-pop {
+  animation: gentle-pop 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-tuki-hop {
+  animation: tuki-hop 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-milestone-glow {
+  animation: shimmer-pulse 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gentle-pop,
+  .animate-tuki-hop,
+  .animate-milestone-glow {
+    animation: none;
+  }
+}
