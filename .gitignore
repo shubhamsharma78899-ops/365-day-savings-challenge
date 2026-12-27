@@ -22,3 +22,6 @@ dist-ssr/
 Thumbs.db
 *.log
 *.local
+
+.vercel
+.env*
